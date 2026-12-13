@@ -3,6 +3,7 @@
 ゲーム・短編動画・小説のための、自分用のプロット作成Webアプリ。
 世界観と世界年表を土台にして、その上に作品（シーンの並び）を作る。
 
+- 公開先：https://shiron0908.github.io/plot-app/（main に push すると GitHub Actions で自動で公開）
 - 設計：[docs/feature-analysis.md](docs/feature-analysis.md)
 - 本体：`web/`（Vite + React + TypeScript）
 - 保存先：ブラウザの IndexedDB（自動保存）。「データ」画面から JSON / Markdown で書き出せる
