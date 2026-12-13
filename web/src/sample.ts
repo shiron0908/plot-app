@@ -7,6 +7,7 @@ export const defaultTypes = (): EntityType[] => [
   { id: 't-org', name: '組織', kind: 'other', color: '#6d28d9' },
   { id: 't-item', name: 'アイテム', kind: 'other', color: '#b45309' },
   { id: 't-term', name: '用語', kind: 'other', color: '#475569' },
+  { id: 't-lore', name: '設定', kind: 'other', color: '#0369a1' },
 ]
 
 export const emptyWorld = (name: string): World => ({
@@ -54,6 +55,7 @@ export const sampleWorld = (): World => ({
     { id: 'o1', typeId: 't-org', name: '王国騎士団', summary: '王都陥落で壊滅', fields: [], tags: [], start: { y: 102 }, end: { y: 312, m: 3, d: 10 } },
     { id: 'i1', typeId: 't-item', name: '灰の剣', summary: '王家に伝わる剣', fields: [{ key: '能力', value: '禁術を斬る' }], tags: [] },
     { id: 'w1', typeId: 't-term', name: '王暦', summary: '建国の年を0年とする暦', fields: [], tags: [] },
+    { id: 'l1', typeId: 't-lore', name: '禁術', summary: '命と引き換えに灰を操る古い魔法。王国では使うことが禁じられている', fields: [{ key: '代償', value: '使うほど体が灰になっていく' }], tags: [] },
   ],
   events: [
     { id: 'e1', title: '灰の王国の建国', summary: '', start: { y: 0 }, placeId: 'p1', entityIds: [], tags: ['歴史'] },

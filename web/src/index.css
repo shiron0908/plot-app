@@ -459,3 +459,22 @@ ul.plain li { padding: 3px 0; }
 .ai-input { display: flex; gap: 8px; align-items: flex-end; border-top: 1px solid var(--border); padding-top: 10px; }
 .ai-input textarea { flex: 1; resize: none; }
 .btns { display: flex; gap: 8px; justify-content: flex-end; }
+/* その場で編集する欄：普段は文字だけ、触ると枠が出る */
+.inline-edit { border: 1px solid transparent; background: transparent; border-radius: 6px; padding: 2px 6px; width: 100%; }
+.inline-edit:hover { border-color: var(--border); }
+.inline-edit:focus { border-color: var(--accent); background: var(--panel); outline: none; }
+textarea.inline-edit { resize: none; field-sizing: content; min-height: 1.6em; }
+.detail-head { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.detail-name { font-size: 22px; font-weight: 700; padding: 2px 6px; }
+.type-select { font-size: 12px; padding: 1px 4px; border-radius: 4px; background: transparent; }
+.detail-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; align-items: center; margin: 10px 0; }
+.detail-grid > span { font-size: 12px; }
+.detail-summary.inline-edit { font-size: 15px; margin: 6px 0; min-height: 3em; }
+.detail-fields.edit { display: grid; gap: 4px; margin: 8px 0; }
+.detail-fields.edit { grid-template-columns: minmax(0, 1fr); }
+.detail-fields.edit .field-line { display: grid; grid-template-columns: minmax(80px, 9em) minmax(0, 1fr) auto; gap: 6px; align-items: start; }
+.field-key { color: var(--muted); }
+button.ghost { border-style: dashed; color: var(--muted); justify-self: start; }
+.rel-list { display: grid; gap: 4px; }
+.rel-line { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
+.rel-line.add { grid-template-columns: auto minmax(0, 10em) minmax(0, 1fr) auto; margin-top: 4px; }

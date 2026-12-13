@@ -200,6 +200,8 @@ export interface AppData {
   version: 1
   worlds: World[]
   currentWorldId?: ID
+  /** 済ませたデータの移行（同じ移行を2回しないため） */
+  migrations?: string[]
 }
 
 export const FORMAT_LABEL: Record<Format, { name: string; unit: string; scene: string }> = {

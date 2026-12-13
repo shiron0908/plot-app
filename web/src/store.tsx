@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import type { ReactNode } from 'react'
 import { get, set } from 'idb-keyval'
 import type { AppData, World } from './types'
-import { emptyWorld, sampleWorld } from './sample'
+import { defaultTypes, emptyWorld, sampleWorld } from './sample'
 
 const KEY = 'plot-app-data'
 
@@ -24,10 +24,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     get<AppData>(KEY).then((d) => {
-      if (d && d.worlds?.length) setDataState(d)
+      if (d && d.worlds?.length) setDataState(migrate(d))
       else {
         const w = sampleWorld()
-        setDataState({ version: 1, worlds: [w], currentWorldId: w.id })
+        setDataState({ version: 1, worlds: [w], currentWorldId: w.id, migrations: ['lore-type'] })
       }
     })
   }, [])
@@ -71,4 +71,16 @@ export function useStore() {
   const s = useContext(Ctx)
   if (!s) throw new Error('StoreProvider がありません')
   return s
+}
+
+/** 古いデータを今の形にそろえる。それぞれ1回だけ行う */
+const migrate = (d: AppData): AppData => {
+  const done = new Set(d.migrations ?? [])
+  if (!done.has('lore-type')) {
+    // 世界観の種類に「設定」を足す（2026-12-14）
+    const lore = defaultTypes().find((t) => t.id === 't-lore')!
+    for (const w of d.worlds) if (!w.types.some((t) => t.id === lore.id || t.name === lore.name)) w.types.push({ ...lore })
+    done.add('lore-type')
+  }
+  return { ...d, migrations: [...done] }
 }

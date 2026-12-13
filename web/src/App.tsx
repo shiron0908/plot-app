@@ -4,7 +4,7 @@ import { AlertTriangle, BookOpen, Clock, Database, Eye, Globe2, Lightbulb, Link2
 import { AiChatView, ChatProvider } from './ai/AiChat'
 import { NavContext, useNav } from './nav'
 import { EntityDetail } from './views/EntityDetail'
-import type { ID } from './types'
+import type { Entity, ID } from './types'
 import { emptyWorld } from './sample'
 import { WritingProvider, useWriting } from './writing'
 import { StoryEditor } from './StoryEditor'
@@ -73,9 +73,18 @@ function Shell() {
     localStorage.setItem('plot-app:focus', v ? '1' : '0')
     setFocusState(v)
   }
+  const [detailNew, setDetailNew] = useState(false)
   const nav = {
     showEntity: (id: ID) => {
       setDetail(id)
+      setDetailNew(false)
+      setQ('')
+      setFocus(false)
+    },
+    createEntity: (ent: Entity) => {
+      update((w) => void w.entities.push(ent))
+      setDetail(ent.id)
+      setDetailNew(true)
       setQ('')
       setFocus(false)
     },
@@ -175,7 +184,7 @@ function Shell() {
             <SearchResults q={q} />
           </>
         ) : detail ? (
-          <EntityDetail id={detail} onBack={() => setDetail(null)} />
+          <EntityDetail id={detail} isNew={detailNew} onBack={() => setDetail(null)} />
         ) : (
           <>
             <h1 className="view-title">{Tab.label}</h1>

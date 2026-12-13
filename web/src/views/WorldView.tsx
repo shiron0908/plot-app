@@ -21,7 +21,7 @@ const thumb = (e: Entity) => {
 export function WorldView() {
   const { world } = useStore()
   const { open } = useEditor()
-  const { showEntity } = useNav()
+  const { showEntity, createEntity } = useNav()
   const [typeId, setTypeId] = useState<string>('all')
   const [tag, setTag] = useState<string>('')
   const [typesOpen, setTypesOpen] = useState(false)
@@ -50,7 +50,7 @@ export function WorldView() {
           </select>
         )}
         <span className="spacer" />
-        <button className="primary" onClick={() => open({ kind: 'entity', draft: blankEntity(typeId === 'all' ? world.types[0]?.id : typeId) })}>
+        <button className="primary" onClick={() => createEntity(blankEntity(typeId === 'all' ? world.types[0]?.id : typeId))}>
           <Plus size={16} /> 項目を追加
         </button>
       </div>

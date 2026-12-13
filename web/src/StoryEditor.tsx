@@ -79,7 +79,7 @@ const Backdrop = ({ text, mentions, w }: { text: string; mentions: Mention[]; w:
 export function StoryEditor() {
   const { world, update } = useStore()
   const { open } = useEditor()
-  const { showEntity, focus } = useNav()
+  const { showEntity, createEntity, focus } = useNav()
   const { sceneId, setSceneId } = useWriting()
   const refs = useMemo(() => allScenes(world), [world])
   const cur = refs.find((r) => r.scene.id === sceneId) ?? refs[0]
@@ -340,7 +340,7 @@ export function StoryEditor() {
           ) : (
             <>
               <span className="grow">「{selected.trim()}」を世界観に登録すると、本文の中でリンクになります</span>
-              <button className="small" onClick={() => { const d = blankEntity(charType?.id ?? ''); d.name = selected.trim(); open({ kind: 'entity', draft: d }) }}><UserPlus size={14} /> 登録</button>
+              <button className="small" onClick={() => { const d = blankEntity(charType?.id ?? ''); d.name = selected.trim(); createEntity(d) }}><UserPlus size={14} /> 登録</button>
             </>
           )}
         </div>

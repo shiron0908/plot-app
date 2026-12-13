@@ -54,7 +54,7 @@ const upsert = <T extends { id: ID }>(arr: T[], item: T) => {
 }
 
 /** 削除されたIDを、ほかの項目の参照から外す */
-const unlink = (w: World, id: ID) => {
+export const unlink = (w: World, id: ID) => {
   for (const ev of w.events) {
     ev.entityIds = ev.entityIds.filter((x) => x !== id)
     if (ev.placeId === id) ev.placeId = undefined

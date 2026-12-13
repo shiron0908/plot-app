@@ -3,11 +3,13 @@ import { Trash2 } from 'lucide-react'
 import { useStore } from '../store'
 import { useEditor, blankEvent, blankEntity } from '../editors'
 import { Empty, Tags } from '../ui'
+import { useNav } from '../nav'
 import { newId } from '../types'
 
 export function IdeasView() {
   const { world, update } = useStore()
   const { open } = useEditor()
+  const { createEntity } = useNav()
   const [text, setText] = useState('')
 
   const add = () => {
@@ -40,7 +42,7 @@ export function IdeasView() {
               </div>
               <span className="idea-tools">
                 <button className="small" onClick={() => { const d = blankEvent(); d.title = i.text.slice(0, 40); d.summary = i.text; d.tags = i.tags; open({ kind: 'event', draft: d }) }}>出来事にする</button>
-                <button className="small" onClick={() => { const d = blankEntity(world.types[0]?.id); d.name = i.text.slice(0, 20); d.summary = i.text; d.tags = i.tags; open({ kind: 'entity', draft: d }) }}>設定にする</button>
+                <button className="small" onClick={() => { const d = blankEntity(world.types[0]?.id); d.name = i.text.slice(0, 20); d.summary = i.text; d.tags = i.tags; createEntity(d) }}>設定にする</button>
                 <button className="icon" aria-label="削除" onClick={() => update((w) => { w.ideas = w.ideas.filter((x) => x.id !== i.id) })}><Trash2 size={14} /></button>
               </span>
             </li>
